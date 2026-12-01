@@ -45,9 +45,9 @@ Format: `<offsetMs><TAB><clip path>`.
 ## 5. Mix and encode
 
 ```bash
-bash scripts/mix-narration.sh raw.mp4 timings.tsv ~/Documents/Screencasts/<project>-<feature>-<YYYYMMDD>.mp4
+bash scripts/mix-narration.sh raw.mp4 timings.tsv <width> ~/Documents/Screencasts/<project>-<feature>-<YYYYMMDD>.mp4
 ```
 
-This replaces the plain encode command. It scales to 1280 wide, places each clip at its offset, and cuts the audio at the video's end.
+This replaces the plain encode command. It scales to `<width>` (from Setup), places each clip at its offset, and cuts the audio at the video's end.
 
 Verify: `ffprobe -v error -show_entries stream=codec_type -of csv=p=0 <output>` lists both `video` and `audio`.

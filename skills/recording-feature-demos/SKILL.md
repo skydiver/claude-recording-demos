@@ -51,11 +51,12 @@ Revise → update the table and ask again. Any voice option, or another Kokoro v
 
 Every chrome-devtools call takes the `pageId` from `new_page`/`list_pages`.
 
-1. `new_page` or `select_page`, `resize_page` to 1280×720, then reload for clean state.
+1. `new_page` or `select_page`, then reload for clean state. Never call `resize_page`: the video keeps the current window size.
 2. `take_snapshot` for uids. Never guess selectors. Re-snapshot after any reload: uids change.
 3. Read `scripts/demo-overlay.js` and pass its contents unchanged as the `evaluate_script` `function`. Re-running is safe; it works under strict CSP.
 4. Smoke test: `() => __demo.caption('Test')`, then `take_screenshot`. If the caption covers key UI, `() => __demo.position('top')`.
-5. Pre-set scene 1's caption: `() => __demo.caption('…')`. `mark()` logs it at offset 0.
+5. `() => window.innerWidth` gives `<width>`, the encode width in CSS pixels. Don't resize the window from here until the take ends.
+6. Pre-set scene 1's caption: `() => __demo.caption('…')`. `mark()` logs it at offset 0.
 
 ## 3. Record: one message, in this order
 
@@ -79,7 +80,7 @@ A navigation or reload mid-take wipes the overlay: end the message there, re-sna
 ffprobe -v error -show_entries format=duration -of csv=p=0 raw.mp4
 ffmpeg -v error -y -i raw.mp4 -vf "fps=1,scale=320:-1,tile=6x10" -frames:v 1 sheet.png   # Read it
 mkdir -p ~/Documents/Screencasts
-ffmpeg -v error -y -i raw.mp4 -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow \
+ffmpeg -v error -y -i raw.mp4 -vf scale=<width>:-2 -c:v libx264 -crf 28 -preset slow \
   -pix_fmt yuv420p -movflags +faststart -an ~/Documents/Screencasts/<project>-<feature>-<YYYYMMDD>.mp4
 ```
 
@@ -87,7 +88,7 @@ The sheet holds one frame per second for up to 60 s; black cells are padding. It
 
 With narration, replace the last command with `scripts/mix-narration.sh` (see the reference).
 
-For a PR, the file must be < 10 MB (GitHub free-plan limit). Raw frames are 2× on Retina, hence the scale. Still over: `scale=960:-2` or a shorter storyboard.
+For a PR, the file must be < 10 MB (GitHub free-plan limit). Raw frames are `devicePixelRatio`× the window (2× on Retina), hence the scale back to `<width>`. Still over: a smaller width (e.g. 75% of `<width>`) or a shorter storyboard.
 
 ## 5. Report
 

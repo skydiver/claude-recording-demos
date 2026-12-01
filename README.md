@@ -29,7 +29,7 @@ claude plugin install recording-feature-demos@recording-feature-demos
 | Burned-in captions  | Rendered by a page overlay, so they survive GitHub (which ignores soft subtitles). Works under strict CSP. |
 | Click rings         | CDP screencasts don't capture the cursor; every click gets an expanding ring instead.                      |
 | Optional narration  | Offline [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS, or macOS `say` as fallback.             |
-| PR-ready output     | H.264 MP4, 1280 px wide, sized to stay under GitHub's 10 MB attachment limit.                              |
+| PR-ready output     | H.264 MP4 at your current window size, sized to stay under GitHub's 10 MB attachment limit.                              |
 | Self-verification   | A contact sheet (one frame per second) is checked for legible captions and every key state.                |
 
 ---
@@ -63,7 +63,7 @@ Example MCP config:
 ```mermaid
 flowchart LR
     A["Preflight<br/>MCP · ffmpeg · URL"] --> B["Storyboard<br/>you approve"]
-    B --> C["Setup<br/>1280×720 · inject overlay"]
+    B --> C["Setup<br/>current window · inject overlay"]
     C --> D["Record<br/>one message, no gaps"]
     D --> E["Verify<br/>contact sheet"]
     E --> F["Encode<br/>± narration mix"]
