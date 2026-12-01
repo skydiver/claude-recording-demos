@@ -38,6 +38,8 @@ Steps of the flow still unclear: ask in plain text. Then draft the storyboard. P
 
 Target 20–60 s. List the starting data the take needs. Ask before seeding or clearing persisted data.
 
+Every element a scene clicks must already exist at the Setup snapshot: uids are fixed before the take, so an item created mid-take can't be clicked. Seed such items in Setup; creating new ones on camera is fine as long as nothing clicks them later.
+
 Then call AskUserQuestion once with exactly these two questions and options:
 
 | Header     | Question                   | Options                                                                                                                      |
@@ -52,7 +54,7 @@ Revise → update the table and ask again. Any voice option, or another Kokoro v
 Every chrome-devtools call takes the `pageId` from `new_page`/`list_pages`.
 
 1. `new_page` or `select_page`, then reload for clean state. Never call `resize_page`: the video keeps the current window size.
-2. `take_snapshot` for uids. Never guess selectors. Re-snapshot after any reload: uids change.
+2. Seed the starting data, then `take_snapshot` for uids. Never guess selectors. Re-snapshot after any reload: uids change.
 3. Read `scripts/demo-overlay.js` and pass its contents unchanged as the `evaluate_script` `function`. Re-running is safe; it works under strict CSP.
 4. Smoke test: `() => __demo.caption('Test')`, then `take_screenshot`. If the caption covers key UI, `() => __demo.position('top')`.
 5. `() => window.innerWidth` gives `<width>`, the encode width in CSS pixels. Don't resize the window from here until the take ends.
@@ -66,13 +68,13 @@ Tool calls in one message run sequentially without model latency in between, so 
 2. `() => __demo.mark()`
 3. `() => __demo.hold(<scene 1 hold>)`, scene 1's actions, then per later scene:
    - `() => __demo.caption('…', <hold>)` sets the caption and resolves after the hold.
-   - Actions by uid (`click`, `fill`, `press_key`).
+   - Actions by uid (`click`, `fill`, `press_key`). For on-camera typing, `click` the input, then `type_text` (types key by key; `fill` sets the value instantly).
    - `() => __demo.hold(2000)` on the result. Skip it when a transient state (toast) needs the next caption right away.
 4. `() => __demo.caption('', 1000)`, then `screencast_stop`.
 
 Copy the file `screencast_stop` reports to the scratchpad as `raw.mp4`.
 
-A navigation or reload mid-take wipes the overlay: end the message there, re-snapshot, re-inject, continue. Wrong click or missed state: reset and re-record the whole take. Never splice.
+Hash or History API route changes keep the overlay. A full page load or reload mid-take wipes it: end the message there, re-snapshot, re-inject, continue. Wrong click or missed state: reset and re-record the whole take. Never splice.
 
 ## 4. Verify and encode
 
@@ -103,4 +105,5 @@ For a PR, ask before uploading: an attachment is visible to everyone who can see
 | Long frozen opening               | `screencast_start` belongs in the same message as the take |
 | Captions vanish mid-video         | A navigation wiped the overlay. Re-inject after it.        |
 | `click` fails with an unknown uid | A reload or re-render changed uids. Re-snapshot.           |
+| Target created during the take    | It has no uid yet. Seed it in Setup instead.               |
 | Overlay retyped with edits        | Pass the file contents unchanged                           |
