@@ -1,0 +1,14 @@
+{
+  "name": "recording-feature-demos",
+  "description": "skydiver's marketplace — the recording-feature-demos plugin.",
+  "owner": {
+    "name": "Martín M."
+  },
+  "plugins": [
+    {
+      "name": "recording-feature-demos",
+      "source": "./",
+      "description": "Record captioned (optionally narrated) MP4 demos of web app features via the Chrome DevTools MCP screencast."
+    }
+  ]
+}

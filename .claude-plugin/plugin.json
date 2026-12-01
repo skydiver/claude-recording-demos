@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "recording-feature-demos",
+  "description": "Record captioned (optionally narrated) MP4 demos of web app features via the Chrome DevTools MCP screencast.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Martín M."
+  },
+  "homepage": "https://github.com/skydiver/claude-recording-demos",
+  "repository": "https://github.com/skydiver/claude-recording-demos",
+  "license": "MIT",
+  "keywords": [
+    "screencast",
+    "demo",
+    "video",
+    "chrome-devtools",
+    "mcp",
+    "narration",
+    "tts",
+    "pull-request"
+  ]
+}
