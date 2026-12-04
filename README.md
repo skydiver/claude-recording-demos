@@ -11,8 +11,8 @@ https://github.com/user-attachments/assets/42a3588d-1f86-4cad-92e0-bf64f50a3818
 ## Install
 
 ```
-claude plugin marketplace add skydiver/claude-recording-demos
-claude plugin install recording-feature-demos@recording-feature-demos
+claude plugin marketplace add skydiver/claude-plugins
+claude plugin install recording-feature-demos@skydiver
 ```
 
 ---
