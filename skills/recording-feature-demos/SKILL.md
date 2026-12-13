@@ -5,7 +5,7 @@ description: Use when the user asks to record a video, demo, screencast, walkthr
 
 # Recording Feature Demos
 
-Record a captioned MP4 with the Chrome DevTools MCP screencast. An injected page overlay renders captions and click rings, so the recording captures them. Narration is optional. File paths below are relative to this skill's base directory.
+Record a captioned MP4 with the Chrome DevTools MCP screencast. An injected page overlay renders captions, click rings and highlight boxes, so the recording captures them. Narration is optional. File paths below are relative to this skill's base directory.
 
 ## Preflight (stop on any failure, no fallbacks)
 
@@ -38,7 +38,9 @@ Steps of the flow still unclear: ask in plain text. Then draft the storyboard. P
 
 Target 20–60 s. List the starting data the take needs. Ask before seeding or clearing persisted data.
 
-Every element a scene clicks must already exist at the Setup snapshot: uids are fixed before the take, so an item created mid-take can't be clicked. Seed such items in Setup; creating new ones on camera is fine as long as nothing clicks them later.
+To point viewers at a region (a form field, a row of buttons, a result), add a `Highlight <element(s)>` action: one red box spans every element listed. Use it for what deserves attention, not on every step.
+
+Every element a scene clicks or highlights must already exist at the Setup snapshot: uids are fixed before the take, so an item created mid-take can't be clicked. Seed such items in Setup; creating new ones on camera is fine as long as nothing clicks them later.
 
 Then call AskUserQuestion once with exactly these two questions and options:
 
@@ -69,6 +71,7 @@ Tool calls in one message run sequentially without model latency in between, so 
 3. `() => __demo.hold(<scene 1 hold>)`, scene 1's actions, then per later scene:
    - `() => __demo.caption('…', <hold>)` sets the caption and resolves after the hold.
    - Actions by uid (`click`, `fill`, `press_key`). For on-camera typing, `click` the input, then `type_text` (types key by key; `fill` sets the value instantly).
+   - Highlight: `(a, b) => __demo.highlight([a, b], <hold>)` with the uids in `args`; the box shows for the hold, then fades. Leave out the hold to keep it across later actions, then `() => __demo.clearHighlights()`.
    - `() => __demo.hold(2000)` on the result. Skip it when a transient state (toast) needs the next caption right away.
 4. `() => __demo.caption('', 1000)`, then `screencast_stop`.
 
@@ -106,4 +109,5 @@ For a PR, ask before uploading: an attachment is visible to everyone who can see
 | Captions vanish mid-video         | A navigation wiped the overlay. Re-inject after it.        |
 | `click` fails with an unknown uid | A reload or re-render changed uids. Re-snapshot.           |
 | Target created during the take    | It has no uid yet. Seed it in Setup instead.               |
+| `highlight` throws "no elements"  | Pass the uids in `evaluate_script` `args`, not inline      |
 | Overlay retyped with edits        | Pass the file contents unchanged                           |

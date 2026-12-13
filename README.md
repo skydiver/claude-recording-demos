@@ -32,6 +32,7 @@ claude plugin install recording-feature-demos@skydiver
 | Storyboard approval | Nothing is recorded until you approve a scene table (caption, actions, hold time).                         |
 | Burned-in captions  | Rendered by a page overlay, so they survive GitHub (which ignores soft subtitles). Works under strict CSP. |
 | Click rings         | CDP screencasts don't capture the cursor; every click gets an expanding ring instead.                      |
+| Highlight boxes     | A red box around one or more elements points viewers at a region worth attention.                          |
 | Optional narration  | Offline [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS, or macOS `say` as fallback.             |
 | PR-ready output     | H.264 MP4 at your current window size, sized to stay under GitHub's 10 MB attachment limit.                |
 | Self-verification   | A contact sheet (one frame per second) is checked for legible captions and every key state.                |

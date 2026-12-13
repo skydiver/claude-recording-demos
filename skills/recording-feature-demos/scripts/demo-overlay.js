@@ -27,6 +27,30 @@
   }, true);
 
   const hold = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  // Red box around one or more elements (one box spanning all of them), for regions worth attention.
+  // Re-measured every frame so it follows scrolling, layout shifts and inner scroll containers.
+  const highlights = new Set();
+  const HIGHLIGHT_PADDING = 8;
+  const drawHighlight = (box, targets) => {
+    if (!box.isConnected) return;
+    const rects = targets.filter(el => el.isConnected).map(el => el.getBoundingClientRect());
+    if (rects.length) {
+      const left = Math.min(...rects.map(r => r.left)) - HIGHLIGHT_PADDING;
+      const top = Math.min(...rects.map(r => r.top)) - HIGHLIGHT_PADDING;
+      const right = Math.max(...rects.map(r => r.right)) + HIGHLIGHT_PADDING;
+      const bottom = Math.max(...rects.map(r => r.bottom)) + HIGHLIGHT_PADDING;
+      Object.assign(box.style, {
+        left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px`,
+      });
+    }
+    requestAnimationFrame(() => drawHighlight(box, targets));
+  };
+  const removeHighlight = box => {
+    if (!highlights.delete(box)) return Promise.resolve();
+    box.style.opacity = '0';
+    return hold(250).then(() => box.remove());
+  };
   let startedAt = performance.now();
   let log = [];
 
@@ -43,6 +67,24 @@
       caption.style.bottom = where === 'top' ? 'auto' : '32px';
     },
     hold: ms => hold(ms).then(() => `held ${ms} ms`),
+    // Box the given element(s); pass them as evaluate_script args (uids). With ms, the box shows for
+    // ms then fades out; without it, the box stays until clearHighlights().
+    highlight: (targets, ms = 0) => {
+      const elements = (Array.isArray(targets) ? targets : [targets]).filter(el => el instanceof Element);
+      if (!elements.length) return Promise.reject(new Error('highlight: no elements given (pass uids as args)'));
+      const box = document.createElement('div');
+      Object.assign(box.style, {
+        position: 'fixed', border: '3px solid #ff3b30', borderRadius: '6px', boxSizing: 'border-box',
+        zIndex: '2147483646', pointerEvents: 'none', opacity: '0', transition: 'opacity 0.25s',
+      });
+      document.body.appendChild(box);
+      highlights.add(box);
+      drawHighlight(box, elements);
+      requestAnimationFrame(() => { box.style.opacity = '1'; });
+      if (!ms) return Promise.resolve(`highlighted ${elements.length} element(s) until cleared`);
+      return hold(ms).then(() => removeHighlight(box)).then(() => `highlighted ${elements.length} element(s) for ${ms} ms`);
+    },
+    clearHighlights: () => Promise.all([...highlights].map(removeHighlight)).then(() => 'highlights cleared'),
     // Call right after screencast_start: caption offsets become relative to the video start
     mark: () => {
       startedAt = performance.now();
