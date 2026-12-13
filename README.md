@@ -1,6 +1,6 @@
 # claude-recording-demos
 
-A Claude Code plugin that records captioned MP4 demos of web app features — ready to drop into a pull request or share anywhere. Claude drafts a storyboard, drives the browser through the Chrome DevTools MCP screencast, burns in captions and click rings via an injected page overlay, and optionally adds a local neural voice-over.
+A Claude Code plugin that records captioned MP4 demos of web app features — ready to drop into a pull request or share anywhere. Claude drafts a storyboard, drives and records the browser through [terminal-browser](https://terminal-browser.com/) or the Chrome DevTools MCP, burns in captions, click rings and highlight boxes via an injected page overlay, and optionally adds a local neural voice-over.
 
 https://github.com/user-attachments/assets/42a3588d-1f86-4cad-92e0-bf64f50a3818
 
@@ -27,35 +27,36 @@ claude plugin install recording-feature-demos@skydiver
 
 ### Features
 
-| Feature             | Details                                                                                                    |
-| ------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Storyboard approval | Nothing is recorded until you approve a scene table (caption, actions, hold time).                         |
-| Burned-in captions  | Rendered by a page overlay, so they survive GitHub (which ignores soft subtitles). Works under strict CSP. |
-| Click rings         | CDP screencasts don't capture the cursor; every click gets an expanding ring instead.                      |
-| Highlight boxes     | A red box around one or more elements points viewers at a region worth attention.                          |
-| Optional narration  | Offline [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS, or macOS `say` as fallback.             |
-| PR-ready output     | H.264 MP4 at your current window size, sized to stay under GitHub's 10 MB attachment limit.                |
-| Self-verification   | A contact sheet (one frame per second) is checked for legible captions and every key state.                |
+| Feature             | Details                                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Storyboard approval | Nothing is recorded until you approve a scene table (caption, actions, hold time).                                                |
+| Burned-in captions  | Rendered by a page overlay, so they survive GitHub (which ignores soft subtitles). Works under strict CSP.                        |
+| Two browsers        | terminal-browser when one is open in your terminal tab, else the Chrome DevTools MCP; asks when both are available.               |
+| Click rings         | Every click gets an expanding ring, so it shows even where the recording has no cursor.                                           |
+| Highlight boxes     | A red box around one or more elements points viewers at a region worth attention.                                                 |
+| Optional narration  | Offline [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS, or macOS `say` as fallback.                                    |
+| PR-ready output     | H.264 MP4 (1280×720 in terminal-browser, the current window size in Chrome), sized to stay under GitHub's 10 MB attachment limit. |
+| Self-verification   | A contact sheet (one frame per second) is checked for legible captions and every key state.                                       |
 
 ---
 
 ## Requirements
 
-| Requirement                | Why                             | Setup                                                                                                |
-| -------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Chrome DevTools MCP        | Drives and records the browser  | Add `--experimentalScreencast=true` to its args (enables `screencast_start`/`screencast_stop`)       |
-| `ffmpeg`                   | Encoding, mixing, contact sheet | `brew install ffmpeg`                                                                                |
-| `uv` _(optional)_          | Runs Kokoro TTS for narration   | `brew install uv`. The ~340 MB model downloads to `~/.cache/kokoro` on first use, after you confirm. |
-| `gh` ≥ 2.99.0 _(optional)_ | Attaches the video to a PR      | `brew install gh`                                                                                    |
+| Requirement                | Why                             | Setup                                                                                                                                                                                                 |
+| -------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A browser (one of these)   | Drives and records the browser  | [terminal-browser](https://terminal-browser.com/) open in the terminal tab, or the Chrome DevTools MCP (current versions include `screencast_start`; older ones need `--experimentalScreencast=true`) |
+| `ffmpeg`                   | Encoding, mixing, contact sheet | `brew install ffmpeg`                                                                                                                                                                                 |
+| `uv` _(optional)_          | Runs Kokoro TTS for narration   | `brew install uv`. The ~340 MB model downloads to `~/.cache/kokoro` on first use, after you confirm.                                                                                                  |
+| `gh` ≥ 2.99.0 _(optional)_ | Attaches the video to a PR      | `brew install gh`                                                                                                                                                                                     |
 
-Example MCP config:
+Example Chrome DevTools MCP config:
 
 ```json
 {
   "mcpServers": {
     "chrome-devtools": {
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest", "--experimentalScreencast=true"]
+      "args": ["chrome-devtools-mcp@latest"]
     }
   }
 }
@@ -67,15 +68,15 @@ Example MCP config:
 
 ```mermaid
 flowchart LR
-    A["Preflight<br/>MCP · ffmpeg · URL"] --> B["Storyboard<br/>you approve"]
-    B --> C["Setup<br/>current window · inject overlay"]
-    C --> D["Record<br/>one message, no gaps"]
+    A["Preflight<br/>browser · ffmpeg · URL"] --> B["Storyboard<br/>you approve"]
+    B --> C["Setup<br/>video size · inject overlay"]
+    C --> D["Record<br/>one take, no gaps"]
     D --> E["Verify<br/>contact sheet"]
     E --> F["Encode<br/>± narration mix"]
     F --> G(["~/Documents/Screencasts/*.mp4"])
 ```
 
-The whole take runs as a single sequence of tool calls, so there's no model latency between steps and no frozen frames. Narration clips are generated before recording (so caption holds match speech length), then mixed in at each caption's recorded offset.
+The whole take runs uninterrupted (one batch in terminal-browser, one message of tool calls in Chrome), so there's no model latency between steps and no frozen frames. Narration clips are generated before recording (so caption holds match speech length), then mixed in at each caption's recorded offset.
 
 ---
 

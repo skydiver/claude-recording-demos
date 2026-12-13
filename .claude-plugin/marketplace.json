@@ -8,7 +8,7 @@
     {
       "name": "recording-feature-demos",
       "source": "./",
-      "description": "Record captioned (optionally narrated) MP4 demos of web app features via the Chrome DevTools MCP screencast."
+      "description": "Record captioned (optionally narrated) MP4 demos of web app features via terminal-browser or the Chrome DevTools MCP."
     }
   ]
 }

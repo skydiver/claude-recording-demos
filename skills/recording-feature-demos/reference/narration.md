@@ -31,9 +31,9 @@ It prints `<scene><TAB><seconds><TAB><clip path>` per scene. The first run takes
 
 Set each scene's caption hold to at least the clip duration + 300 ms, so the action never starts before the voice ends.
 
-## 4. Timings (after `screencast_stop`)
+## 4. Timings (after recording stops)
 
-`() => __demo.timings()` returns `[{ text, offsetMs }]`: each caption's offset from `__demo.mark()`. Write one line per scene to `timings.tsv`:
+`__demo.timings()` returns `[{ text, offsetMs }]`: each caption's offset from `__demo.mark()`. Write one line per scene to `timings.tsv`:
 
 ```
 0	/abs/path/clips/scene-1.wav

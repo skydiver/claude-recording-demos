@@ -67,11 +67,13 @@
       caption.style.bottom = where === 'top' ? 'auto' : '32px';
     },
     hold: ms => hold(ms).then(() => `held ${ms} ms`),
-    // Box the given element(s); pass them as evaluate_script args (uids). With ms, the box shows for
-    // ms then fades out; without it, the box stays until clearHighlights().
+    // Box the given element(s): elements (evaluate_script args from uids) or CSS selectors, alone or in an
+    // array. With ms, the box shows for ms then fades out; without it, the box stays until clearHighlights().
     highlight: (targets, ms = 0) => {
-      const elements = (Array.isArray(targets) ? targets : [targets]).filter(el => el instanceof Element);
-      if (!elements.length) return Promise.reject(new Error('highlight: no elements given (pass uids as args)'));
+      const elements = (Array.isArray(targets) ? targets : [targets])
+        .flatMap(target => (typeof target === 'string' ? [...document.querySelectorAll(target)] : [target]))
+        .filter(el => el instanceof Element);
+      if (!elements.length) return Promise.reject(new Error('highlight: no elements found (pass uids as args, or CSS selectors)'));
       const box = document.createElement('div');
       Object.assign(box.style, {
         position: 'fixed', border: '3px solid #ff3b30', borderRadius: '6px', boxSizing: 'border-box',
