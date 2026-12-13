@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "recording-feature-demos",
   "description": "Record captioned (optionally narrated) MP4 demos of web app features via terminal-browser or the Chrome DevTools MCP.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "author": {
     "name": "Martín M."
   },

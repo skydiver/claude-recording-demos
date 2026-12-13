@@ -67,7 +67,7 @@ Revise → update the table and ask again. Any voice option, or another Kokoro v
 With the browser reference's commands:
 
 1. Open or select the page, then reload for clean state.
-2. Fix the video size (the reference says how), which gives `<width>`, the encode width in CSS pixels. Don't resize from here until the take ends.
+2. Read `<width>`, the encode width in CSS pixels (the reference says how). The video is the browser at the size the user gave it: never resize it, and don't let anything resize it until the take ends.
 3. Seed the starting data, then snapshot for element ids. Never guess them. Re-snapshot after any reload: ids change.
 4. Inject `scripts/demo-overlay.js` unchanged. Re-running is safe; it works under strict CSP.
 5. Smoke test: `__demo.caption('Test')`, then a screenshot. If the caption covers key UI, `__demo.position('top')`.

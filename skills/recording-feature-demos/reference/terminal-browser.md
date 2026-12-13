@@ -7,12 +7,12 @@ Commands for Setup and Record when terminal-browser drives the browser. Every co
 | Step        | Command                                                                                                       |
 | ----------- | ------------------------------------------------------------------------------------------------------------- |
 | Page        | `open <url>` (or the tab already on it), then `reload`                                                        |
-| Video size  | `set viewport 1280 720 2`: the video is the viewport, not the pane, at 2× for sharp frames. `<width>` is 1280 |
+| Video size  | Never `set viewport`: the video is the browser exactly as the user sized it. `eval "innerWidth"` is `<width>` |
 | Element ids | `snapshot -i` gives refs (`@e3`)                                                                              |
 | Inject      | `printf '(%s)()' "$(cat scripts/demo-overlay.js)" \| terminal-browser action --tab <id> -- eval --stdin`      |
 | Screenshot  | `screenshot <scratchpad>/check.png`, then Read it                                                             |
 
-Without `set viewport`, the video is the pane's size at 1×, and resizing the pane mid-take distorts it.
+The user sizes the browser pane before the take. Resizing it during the take distorts the video.
 
 ## Highlight targets
 
@@ -49,6 +49,6 @@ terminal-browser action --tab <id> -- batch --bail < <scratchpad>/take.json
 | Start   | `record start <absolute path>/raw.mp4 --cursor`: `--cursor` draws the pointer                                                                                                                                             |
 | Actions | `click`, `fill`, `press` by ref. On-camera typing: `click` the input, then one `press <char>` per character with `wait 80` between (`Space` for spaces). `type`, `keyboard type` and `fill` insert the whole text at once |
 | Stop    | `record stop` writes `raw.mp4` directly                                                                                                                                                                                   |
-| After   | `set viewport 0 0` returns the page to the pane's size (the override survives reloads), then `terminal-browser action done` clears the agent indicator on the tab                                                         |
+| After   | `terminal-browser action done` clears the agent indicator on the tab                                                                                                                                                      |
 
-`--bail` stops the batch at the first failure, before `record stop`, so the recording keeps running: run `record stop` right away (and `set viewport 0 0` if you stop there), then fix the failing command (the output names it) and re-record the whole take. Refs come from the latest `snapshot -i` only: a reload renumbers them (`@e3` becomes `@e7`).
+`--bail` stops the batch at the first failure, before `record stop`, so the recording keeps running: run `record stop` right away, then fix the failing command (the output names it) and re-record the whole take. Refs come from the latest `snapshot -i` only: a reload renumbers them (`@e3` becomes `@e7`).
