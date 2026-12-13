@@ -8,13 +8,13 @@ Every call takes the `pageId` from `new_page`/`list_pages`. Overlay calls are `e
 
 ## Setup
 
-| Step        | Command                                                                                                   |
-| ----------- | --------------------------------------------------------------------------------------------------------- |
-| Page        | `new_page` or `select_page`, then `navigate_page` with `type: reload`                                     |
-| Video size  | Never call `resize_page`: the video keeps the current window size. `() => window.innerWidth` is `<width>` |
-| Element ids | `take_snapshot` gives uids                                                                                |
-| Inject      | Read `scripts/demo-overlay.js` and pass its contents unchanged as the `evaluate_script` `function`        |
-| Screenshot  | `take_screenshot`                                                                                         |
+| Step        | Command                                                                                                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page        | `new_page` or `select_page`, then `navigate_page` with `type: reload`                                                                                                               |
+| Video size  | Never call `resize_page`: the video keeps the current window size. `() => window.innerWidth` is `<width>`                                                                           |
+| Element ids | `take_snapshot` gives uids                                                                                                                                                          |
+| Inject      | Read `scripts/demo-overlay.js` and pass its contents unchanged, inline, as the `evaluate_script` `function`. Never `sourcePath`: files outside the MCP workspace roots are rejected |
+| Screenshot  | `take_screenshot`                                                                                                                                                                   |
 
 ## Record
 

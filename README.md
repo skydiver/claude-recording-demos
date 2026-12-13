@@ -31,7 +31,7 @@ claude plugin install recording-feature-demos@skydiver
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Storyboard approval | Nothing is recorded until you approve a scene table (caption, actions, hold time).                                                |
 | Burned-in captions  | Rendered by a page overlay, so they survive GitHub (which ignores soft subtitles). Works under strict CSP.                        |
-| Two browsers        | terminal-browser when one is open in your terminal tab, else the Chrome DevTools MCP; asks when both are available.               |
+| Two browsers        | terminal-browser whenever it is installed (opened if needed); the Chrome DevTools MCP when it isn't, or when you ask for Chrome.  |
 | Click rings         | Every click gets an expanding ring, so it shows even where the recording has no cursor.                                           |
 | Highlight boxes     | A red box around one or more elements points viewers at a region worth attention.                                                 |
 | Optional narration  | Offline [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS, or macOS `say` as fallback.                                    |

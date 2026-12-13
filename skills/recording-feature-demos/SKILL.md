@@ -11,13 +11,13 @@ Record a captioned MP4 of a web app, driven through terminal-browser or the Chro
 
 Pick the browser, then read its reference. It holds the exact commands for Setup and Record:
 
-| Check                                                                                        | Browser                                               |
-| -------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `terminal-browser ls --json` lists a browser with `"inCurrentTab": true`                     | terminal-browser → `reference/terminal-browser.md`    |
-| Otherwise, `mcp__chrome-devtools__screencast_start` exists (load via ToolSearch if deferred) | Chrome DevTools → `reference/chrome-devtools.md`      |
-| Both                                                                                         | Ask with the Browser question in step 1               |
-| Neither, but `which terminal-browser` succeeds                                               | Open one: `terminal-browser open <url> --split right` |
-| Neither                                                                                      | Stop: the user opens terminal-browser or adds the MCP |
+| Check                                                                                         | Browser                                                  |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `which terminal-browser` succeeds, and neither the user nor their instructions ask for Chrome | terminal-browser → `reference/terminal-browser.md`       |
+| Otherwise, `mcp__chrome-devtools__screencast_start` exists (load via ToolSearch if deferred)  | Chrome DevTools → `reference/chrome-devtools.md`         |
+| Neither                                                                                       | Stop: the user installs terminal-browser or adds the MCP |
+
+terminal-browser with no browser in this terminal tab (`terminal-browser ls --json` has none with `"inCurrentTab": true`): open one on the URL. Follow the user's instructions or layout skill for where it goes (in a Rex terminal, the rex-workflow browser layout); with none, `terminal-browser open <url> --split right`.
 
 Then, for either browser:
 
@@ -53,13 +53,12 @@ To point viewers at a region (a form field, a row of buttons, a result), add a `
 
 Every element a scene clicks or highlights must already exist at the Setup snapshot: element ids are fixed before the take, so an item created mid-take can't be clicked. Seed such items in Setup; creating new ones on camera is fine as long as nothing clicks them later.
 
-Then call AskUserQuestion once with exactly these questions and options. Add the Browser question only when Preflight found both:
+Then call AskUserQuestion once with exactly these two questions and options:
 
 | Header     | Question                   | Options                                                                                                                      |
 | ---------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Storyboard | Record this storyboard?    | Approve · Revise                                                                                                             |
 | Audio      | Captions only, or a voice? | Captions only · Captions + female voice (af_heart) · Captions + male voice (am_michael) · Captions + British voice (bf_emma) |
-| Browser    | Which browser records it?  | terminal-browser (cursor shown, 1280×720) · Chrome DevTools (current window size)                                            |
 
 Revise → update the table and ask again. Any voice option, or another Kokoro voice name typed in → follow `reference/narration.md` with that voice before step 2.
 
