@@ -1,6 +1,6 @@
 # claude-recording-demos
 
-A Claude Code plugin that records captioned MP4 demos of web app features — ready to drop into a pull request or share anywhere. Claude drafts a storyboard, drives and records the browser through [terminal-browser](https://terminal-browser.com/) or the Chrome DevTools MCP, burns in captions, click rings and highlight boxes via an injected page overlay, and optionally adds a local neural voice-over.
+A Claude Code plugin that records captioned MP4 demos of web app features — ready to drop into a pull request or share anywhere. Claude drafts a storyboard, drives and records the browser through the Chrome DevTools MCP, burns in captions, click rings and highlight boxes via an injected page overlay, and optionally adds a local neural voice-over.
 
 https://github.com/user-attachments/assets/42a3588d-1f86-4cad-92e0-bf64f50a3818
 
@@ -31,7 +31,6 @@ claude plugin install recording-feature-demos@skydiver
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Storyboard approval | Nothing is recorded until you approve a scene table (caption, actions, hold time).                                               |
 | Burned-in captions  | Rendered by a page overlay, so they survive GitHub (which ignores soft subtitles). Works under strict CSP.                       |
-| Two browsers        | terminal-browser whenever it is installed (opened if needed); the Chrome DevTools MCP when it isn't, or when you ask for Chrome. |
 | Click rings         | Every click gets an expanding ring, so it shows even where the recording has no cursor.                                          |
 | Highlight boxes     | A red box around one or more elements points viewers at a region worth attention.                                                |
 | Optional narration  | Offline [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS, or macOS `say` as fallback.                                   |
@@ -44,7 +43,7 @@ claude plugin install recording-feature-demos@skydiver
 
 | Requirement                | Why                             | Setup                                                                                                                                                                                                 |
 | -------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A browser (one of these)   | Drives and records the browser  | [terminal-browser](https://terminal-browser.com/) open in the terminal tab, or the Chrome DevTools MCP (current versions include `screencast_start`; older ones need `--experimentalScreencast=true`) |
+| Chrome DevTools MCP        | Drives and records the browser  | Current versions include `screencast_start`; older ones need `--experimentalScreencast=true` |
 | `ffmpeg`                   | Encoding, mixing, contact sheet | `brew install ffmpeg`                                                                                                                                                                                 |
 | `uv` _(optional)_          | Runs Kokoro TTS for narration   | `brew install uv`. The ~340 MB model downloads to `~/.cache/kokoro` on first use, after you confirm.                                                                                                  |
 | `gh` ≥ 2.99.0 _(optional)_ | Attaches the video to a PR      | `brew install gh`                                                                                                                                                                                     |
@@ -76,7 +75,7 @@ flowchart LR
     F --> G(["~/Documents/Screencasts/*.mp4"])
 ```
 
-The whole take runs uninterrupted (one batch in terminal-browser, one message of tool calls in Chrome), so there's no model latency between steps and no frozen frames. Narration clips are generated before recording (so caption holds match speech length), then mixed in at each caption's recorded offset.
+The whole take runs uninterrupted (one message of tool calls), so there's no model latency between steps and no frozen frames. Narration clips are generated before recording (so caption holds match speech length), then mixed in at each caption's recorded offset.
 
 ---
 

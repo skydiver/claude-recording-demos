@@ -1,26 +1,15 @@
 ---
 name: recording-feature-demos
-description: Use when the user asks to record a video, demo, screencast, walkthrough, or how-to video of a web app feature or flow (newly built or existing), with captions, voice, voice-over, narration, or audio, to attach to a pull request or share anywhere, using terminal-browser or the Chrome DevTools MCP
+description: Use when the user asks to record a video, demo, screencast, walkthrough, or how-to video of a web app feature or flow (newly built or existing), with captions, voice, voice-over, narration, or audio, to attach to a pull request or share anywhere, using the Chrome DevTools MCP
 ---
 
 # Recording Feature Demos
 
-Record a captioned MP4 of a web app, driven through terminal-browser or the Chrome DevTools MCP. An injected page overlay renders captions, click rings and highlight boxes, so the recording captures them. Narration is optional. File paths below are relative to this skill's base directory.
+Record a captioned MP4 of a web app, driven through the Chrome DevTools MCP. An injected page overlay renders captions, click rings and highlight boxes, so the recording captures them. Narration is optional. File paths below are relative to this skill's base directory.
 
 ## Preflight (stop on any failure, no fallbacks)
 
-Pick the browser, then read its reference. It holds the exact commands for Setup and Record:
-
-| Check                                                                                         | Browser                                                  |
-| --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `which terminal-browser` succeeds, and neither the user nor their instructions ask for Chrome | terminal-browser → `reference/terminal-browser.md`       |
-| Otherwise, `mcp__chrome-devtools__screencast_start` exists (load via ToolSearch if deferred)  | Chrome DevTools → `reference/chrome-devtools.md`         |
-| Neither                                                                                       | Stop: the user installs terminal-browser or adds the MCP |
-
-terminal-browser with no browser in this terminal tab (`terminal-browser ls --json` has none with `"inCurrentTab": true`): open one on the URL. Follow the user's instructions or layout skill for where it goes (in a Rex terminal, the rex-workflow browser layout); with none, `terminal-browser open <url> --split right`.
-
-Then, for either browser:
-
+- `mcp__chrome-devtools__screencast_start` exists (load via ToolSearch if deferred). Missing: the user adds the Chrome DevTools MCP. Read `reference/chrome-devtools.md`: it holds the exact commands for Setup and Record.
 - `which ffmpeg`. Missing: `brew install ffmpeg`.
 - `curl -sI <url>` succeeds. Failing: ask for the URL or to start the dev server.
 
@@ -64,7 +53,7 @@ Revise → update the table and ask again. Any voice option, or another Kokoro v
 
 ## 2. Setup (not recorded)
 
-With the browser reference's commands:
+With the commands in `reference/chrome-devtools.md`:
 
 1. Open or select the page, then reload for clean state.
 2. Read `<width>`, the encode width in CSS pixels (the reference says how). The video is the browser at the size the user gave it: never resize it, and don't let anything resize it until the take ends.
@@ -120,5 +109,5 @@ For a PR, ask before uploading: an attachment is visible to everyone who can see
 | Captions vanish mid-video        | A navigation wiped the overlay. Re-inject after it. |
 | Click fails with an unknown id   | A reload or re-render changed ids. Re-snapshot.     |
 | Target created during the take   | It has no id yet. Seed it in Setup instead.         |
-| `highlight` throws "no elements" | Targets named wrong; see the browser reference      |
+| `highlight` throws "no elements" | Targets named wrong; see the Chrome reference       |
 | Overlay retyped with edits       | Inject the file contents unchanged                  |
